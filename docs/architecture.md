@@ -32,7 +32,7 @@ All rules that must be trustworthy live in `wtf-core`, which does no I/O. The br
 | loader | Validate the pack manifest, media keys, timing provenance and allowed differences. |
 | viewer | Show matched media at native size, randomize positions and record blind votes. Lives in the web app. |
 | metrics | Parse timing rows and summarize repeated warm runs. |
-| policy | Normalize sides, resolve votes and mark uncertain trade-offs. |
+| policy | Normalize sides, resolve votes and mark uncertain trade-offs. Implemented, see [policy.md](policy.md). |
 | report | Export candidate settings and attach whole-preset measurements if supplied. |
 
 ## Data flow
