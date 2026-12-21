@@ -48,7 +48,7 @@ pnpm --filter @wtf/web dev
 ## Roadmap
 
 1. **Capture spike.** Produce one matched pair and check it blind.
-2. **Policy.** Vote resolution and the tie rule, tested against the fixtures.
+2. **Policy.** Vote resolution and the tie rule, tested against the fixtures. Implemented, see [docs/policy.md](docs/policy.md).
 3. **Pack loader.** Manifest validation and rejection of mismatched pairs.
 4. **Viewer.** Randomized blind comparison with a reversed repeat.
 5. **Measurements and report.** PresentMon CSV import and preset export.
