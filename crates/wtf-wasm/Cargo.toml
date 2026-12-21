@@ -1,0 +1,19 @@
+[package]
+name = "wtf-wasm"
+description = "WebAssembly bindings for wtf-core, used by the web app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wtf-core.workspace = true
+wasm-bindgen.workspace = true
+
+[lints]
+workspace = true

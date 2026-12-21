@@ -1,0 +1,32 @@
+# Rust
+/target/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Generated WebAssembly output
+apps/web/src/wasm/
+
+# Test and tool output
+playwright-report/
+test-results/
+coverage/
+
+# Local pack media and timing data. Packs are added deliberately, after asset rights are cleared.
+*.wtfpack
+/packs/**/media/
+/packs/**/timings/
+.local/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Environment
+.env
+.env.*
+!.env.example

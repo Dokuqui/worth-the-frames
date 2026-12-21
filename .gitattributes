@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# Binary media
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.avif binary
+*.webp binary
+*.mp4 binary
+*.webm binary
+*.wtfpack binary

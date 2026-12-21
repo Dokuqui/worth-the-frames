@@ -1,0 +1,38 @@
+name: Comparison pack proposal
+description: Propose a comparison pack (not accepted yet, but welcome as a discussion)
+labels: ["type:pack", "needs-provenance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Packs are not accepted into the repository yet. This form collects the information a future review will need.
+        Do not attach footage you do not have the right to share.
+  - type: input
+    id: game
+    attributes:
+      label: Game and build
+    validations:
+      required: true
+  - type: input
+    id: setting
+    attributes:
+      label: The single setting that differs between variants
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Provenance and rights
+      description: Who captured the media, with which tool, and under what terms it can be redistributed (or whether it is local-only).
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Review checks
+      options:
+        - label: Both variants use the same camera path, codec, frame rate, resolution and exposure
+        - label: Only the declared setting differs
+        - label: Timing data comes from a separate benchmark run, not from the recording
+        - label: Timing data is a process-filtered PresentMon CSV with hardware and driver noted
+        - label: A reversed (side-swapped) repeat has been tried

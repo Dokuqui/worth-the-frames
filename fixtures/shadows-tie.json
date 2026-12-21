@@ -1,0 +1,24 @@
+{
+  "kind": "synthetic",
+  "scenario": "Resolve an indifferent player's choice using previously summarized reference timings.",
+  "inputs": {
+    "setting": "shadows",
+    "normalized_votes": ["tie", "tie"],
+    "median_ms": {
+      "high": 12,
+      "ultra": 15
+    },
+    "p99_ms": {
+      "high": 17,
+      "ultra": 20
+    },
+    "scope": "reference",
+    "full_preset_run": null
+  },
+  "expected_output": {
+    "candidate": "high",
+    "reason": "tie_lower_cost",
+    "verified_locally": false,
+    "combined_fps": null
+  }
+}
