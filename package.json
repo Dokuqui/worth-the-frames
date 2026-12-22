@@ -8,6 +8,7 @@
     "node": ">=22.12"
   },
   "scripts": {
+    "build:wasm": "pnpm --filter @wtf/web build:wasm",
     "lint": "biome check .",
     "format": "biome format --write .",
     "typecheck": "pnpm -r typecheck",

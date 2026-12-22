@@ -15,6 +15,6 @@ mod types;
 pub use resolve::resolve_setting;
 pub use types::{
     Choice, Order, PairId, PairVariants, PairVotes, PolicyError, RawChoice, RawVote, Reason,
-    Resolution, SettingCosts, SettingInput, TimingScope, VariantCost, VariantId, Verification,
-    Vote,
+    SettingCosts, SettingInput, SettingResolution, TimingScope, VariantCost, VariantId,
+    Verification, Vote,
 };

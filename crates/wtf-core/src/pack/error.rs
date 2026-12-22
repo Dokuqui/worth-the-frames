@@ -131,6 +131,35 @@ pub enum PackError {
     },
 }
 
+impl PackError {
+    /// A stable, machine-readable code for this kind of error, in `snake_case`. The interface can
+    /// match on it. The text from `Display` is for people and may change.
+    #[must_use]
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::Parse { .. } => "parse",
+            Self::UnsupportedSchema { .. } => "unsupported_schema",
+            Self::EmptyField { .. } => "empty_field",
+            Self::InvalidId { .. } => "invalid_id",
+            Self::NoPairs => "no_pairs",
+            Self::DuplicatePair { .. } => "duplicate_pair",
+            Self::WrongVariantCount { .. } => "wrong_variant_count",
+            Self::DuplicateVariant { .. } => "duplicate_variant",
+            Self::InvalidCapture { .. } => "invalid_capture",
+            Self::CaptureMismatch { .. } => "capture_mismatch",
+            Self::MediaKindMismatch { .. } => "media_kind_mismatch",
+            Self::MissingSetting { .. } => "missing_setting",
+            Self::SettingNotChanged { .. } => "setting_not_changed",
+            Self::UndeclaredDifference { .. } => "undeclared_difference",
+            Self::InvalidMediaPath { .. } => "invalid_media_path",
+            Self::InvalidHash { .. } => "invalid_hash",
+            Self::DuplicateMedia { .. } => "duplicate_media",
+            Self::MissingMedia { .. } => "missing_media",
+            Self::InconsistentVariants { .. } => "inconsistent_variants",
+        }
+    }
+}
+
 impl fmt::Display for PackError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {

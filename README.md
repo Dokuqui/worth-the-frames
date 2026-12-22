@@ -24,36 +24,43 @@ A single Rust core holds every rule that must be trustworthy: pack validation, v
 | WASM bindings | `crates/wtf-wasm` | Narrow JSON-in, JSON-out bridge for the browser |
 | CLI | `crates/wtf-cli` | Pack builder and linter (binary name `wtf`) |
 | Web app | `apps/web` | Static browser UI |
-| Docs | `docs/` | Architecture, pack format, policy, capture recipe, decision records |
-| Schemas | `schemas/` | JSON Schema for packs, generated from the Rust types |
+| Docs | `docs/` | Architecture, pack format, policy, bridge, capture recipe, decision records |
+| Schemas | `schemas/` | JSON Schema for packs and for the browser bridge, generated from the Rust types |
 
 See [docs/architecture.md](docs/architecture.md) for details.
 
 ## Development
 
-Requirements: the Rust toolchain from `rust-toolchain.toml` (via [rustup](https://rustup.rs)), Node 22 or newer, and pnpm.
+Requirements: the Rust toolchain from `rust-toolchain.toml` (via [rustup](https://rustup.rs)), Node 22 or newer, pnpm, and the `wasm-bindgen` CLI at the exact version pinned in `Cargo.toml`.
 
 ```sh
 # Rust
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 
+# One-time: the CLI must match the crate version exactly (0.2.130 at the time of writing)
+cargo install wasm-bindgen-cli --version 0.2.130 --locked
+
 # Web
 pnpm install
+pnpm build:wasm      # builds the Rust core for the browser and generates TypeScript types
 pnpm lint
 pnpm typecheck
 pnpm test
 pnpm --filter @wtf/web dev
 ```
 
+`pnpm build:wasm` has to run after cloning and after any change to the Rust bridge. See [docs/bridge.md](docs/bridge.md).
+
 ## Roadmap
 
 1. **Capture spike.** Produce one matched pair and check it blind.
 2. **Policy.** Vote resolution and the tie rule, tested against the fixtures. Implemented, see [docs/policy.md](docs/policy.md).
 3. **Pack loader.** Manifest validation and rejection of mismatched pairs. Implemented, see [docs/pack-format.md](docs/pack-format.md).
-4. **Viewer.** Randomized blind comparison with a reversed repeat.
-5. **Measurements and report.** PresentMon CSV import and preset export.
-6. **Pilot.** 20 players. Later phases depend on the result.
+4. **Bridge.** The browser calls the Rust core as WebAssembly. Implemented, see [docs/bridge.md](docs/bridge.md).
+5. **Viewer.** Randomized blind comparison with a reversed repeat.
+6. **Measurements and report.** PresentMon CSV import and preset export.
+7. **Pilot.** 20 players. Later phases depend on the result.
 
 Desktop app, community submissions and upscaler comparisons are deliberately deferred until the pilot shows they are worth building.
 

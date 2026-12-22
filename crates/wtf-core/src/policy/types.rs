@@ -61,7 +61,7 @@ impl fmt::Display for PairId {
 }
 
 /// The two variants of a pair. Which is "first" and which is "second" is arbitrary but fixed.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 pub struct PairVariants {
     /// The variant shown on the left when the order is [`Order::Straight`].
     pub first: VariantId,
@@ -85,7 +85,7 @@ impl PairVariants {
 }
 
 /// Which variant was shown on which side for one vote.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum Order {
     /// The first variant was on the left.
@@ -106,7 +106,7 @@ impl Order {
 }
 
 /// What the player clicked, as a screen position.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum RawChoice {
     /// The left side looked better.
@@ -118,7 +118,7 @@ pub enum RawChoice {
 }
 
 /// A vote as the interface records it: a screen position and the order shown.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 pub struct RawVote {
     /// Which variant was on which side.
     pub order: Order,
@@ -183,7 +183,7 @@ pub struct PairVotes {
 }
 
 /// Where timing numbers came from.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum TimingScope {
     /// Measured on other hardware. Must not be presented as the player's own performance.
@@ -193,7 +193,7 @@ pub enum TimingScope {
 }
 
 /// Summary of presentation intervals for one variant, in milliseconds.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, JsonSchema)]
 pub struct VariantCost {
     /// Median interval.
     pub median_ms: f64,
@@ -202,7 +202,7 @@ pub struct VariantCost {
 }
 
 /// Timing summaries for the variants of one setting.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 pub struct SettingCosts {
     /// Where the numbers came from.
     pub scope: TimingScope,
@@ -225,7 +225,9 @@ pub struct SettingInput {
 ///
 /// The declaration order is meaningful: resolved reasons come first, then unresolved reasons
 /// from most to least severe. When several pairs are unresolved, the lowest reason is reported.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, JsonSchema,
+)]
 #[serde(rename_all = "snake_case")]
 pub enum Reason {
     /// Every pair preferred the same variant.
@@ -266,7 +268,7 @@ impl Reason {
 /// The policy module can only produce [`Verification::Unverified`]. Verification requires a
 /// measured full-preset run, which belongs to the report module. There is deliberately no
 /// predicted combined FPS anywhere in this module.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 #[non_exhaustive]
 pub enum Verification {
@@ -275,8 +277,8 @@ pub enum Verification {
 }
 
 /// The outcome for one setting.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Resolution {
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+pub struct SettingResolution {
     /// Key of the setting.
     pub setting: String,
     /// The suggested variant, present exactly when the reason is a resolved one.
@@ -314,6 +316,19 @@ pub enum PolicyError {
         /// The variant with the invalid timing.
         variant: VariantId,
     },
+}
+
+impl PolicyError {
+    /// A stable, machine-readable code for this kind of error, in `snake_case`.
+    #[must_use]
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::IdenticalVariants { .. } => "identical_variants",
+            Self::UnknownVariant { .. } => "unknown_variant",
+            Self::MismatchedVariants { .. } => "mismatched_variants",
+            Self::InvalidCost { .. } => "invalid_cost",
+        }
+    }
 }
 
 impl fmt::Display for PolicyError {

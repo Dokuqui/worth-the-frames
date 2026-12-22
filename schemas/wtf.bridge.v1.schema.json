@@ -1,0 +1,632 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BridgeTypes",
+  "description": "Everything the bridge can return or accept, gathered so one JSON Schema describes it.\n\nThis type exists only to generate the schema and the TypeScript types. It is never built.",
+  "type": "object",
+  "properties": {
+    "read_pack": {
+      "description": "Result of [`read_pack`].",
+      "$ref": "#/$defs/Envelope"
+    },
+    "resolve_input": {
+      "description": "Input of [`resolve_setting`].",
+      "$ref": "#/$defs/ResolveInput"
+    },
+    "resolve_result": {
+      "description": "Result of [`resolve_setting`].",
+      "$ref": "#/$defs/Envelope2"
+    },
+    "versions": {
+      "description": "Result of [`versions`].",
+      "$ref": "#/$defs/Success"
+    }
+  },
+  "required": [
+    "versions",
+    "read_pack",
+    "resolve_input",
+    "resolve_result"
+  ],
+  "$defs": {
+    "Envelope": {
+      "description": "The result envelope: a value, or a list of errors.",
+      "anyOf": [
+        {
+          "description": "The call worked.",
+          "$ref": "#/$defs/Success2"
+        },
+        {
+          "description": "The call failed.",
+          "$ref": "#/$defs/Failure"
+        }
+      ]
+    },
+    "Envelope2": {
+      "description": "The result envelope: a value, or a list of errors.",
+      "anyOf": [
+        {
+          "description": "The call worked.",
+          "$ref": "#/$defs/Success3"
+        },
+        {
+          "description": "The call failed.",
+          "$ref": "#/$defs/Failure"
+        }
+      ]
+    },
+    "ErrorItem": {
+      "description": "One problem, as the interface receives it.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "description": "Stable machine-readable code, such as `capture_mismatch`.",
+          "type": "string"
+        },
+        "message": {
+          "description": "A message for people. It may change between versions.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "Failure": {
+      "description": "The failure side of an envelope.",
+      "type": "object",
+      "properties": {
+        "errors": {
+          "description": "Every problem found.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ErrorItem"
+          }
+        },
+        "ok": {
+          "description": "Always false.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ok",
+        "errors"
+      ]
+    },
+    "MediaInfo": {
+      "description": "A media file as the interface needs it.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "Image or video.",
+          "$ref": "#/$defs/MediaKind"
+        },
+        "path": {
+          "description": "Relative path inside the pack folder.",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "Expected SHA-256, 64 lowercase hex digits. The caller checks it against the file bytes.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "kind",
+        "sha256"
+      ]
+    },
+    "MediaKind": {
+      "description": "Whether a variant is a still image or a video clip.",
+      "oneOf": [
+        {
+          "description": "A lossless still image.",
+          "type": "string",
+          "const": "image"
+        },
+        {
+          "description": "A short video clip.",
+          "type": "string",
+          "const": "video"
+        }
+      ]
+    },
+    "Order": {
+      "description": "Which variant was shown on which side for one vote.",
+      "oneOf": [
+        {
+          "description": "The first variant was on the left.",
+          "type": "string",
+          "const": "straight"
+        },
+        {
+          "description": "The first variant was on the right.",
+          "type": "string",
+          "const": "swapped"
+        }
+      ]
+    },
+    "PackInfo": {
+      "description": "A validated pack, reduced to what the interface needs.",
+      "type": "object",
+      "properties": {
+        "game_build": {
+          "description": "Build that was captured.",
+          "type": "string"
+        },
+        "game_name": {
+          "description": "Name of the game or scene.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Identifier of the pack.",
+          "type": "string"
+        },
+        "media_license": {
+          "description": "License of the media.",
+          "type": "string"
+        },
+        "pairs": {
+          "description": "All pairs, in manifest order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PairInfo"
+          }
+        },
+        "provenance": {
+          "description": "Where the media came from.",
+          "type": "string"
+        },
+        "redistributable": {
+          "description": "Whether the media may be redistributed.",
+          "type": "boolean"
+        },
+        "settings": {
+          "description": "The distinct settings, sorted.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "title": {
+          "description": "Title of the pack.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "game_name",
+        "game_build",
+        "media_license",
+        "provenance",
+        "redistributable",
+        "settings",
+        "pairs"
+      ]
+    },
+    "PairId": {
+      "description": "Identifier of a pair, unique within a pack.",
+      "type": "string"
+    },
+    "PairInfo": {
+      "description": "A pair as the interface needs it.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Identifier of the pair.",
+          "$ref": "#/$defs/PairId"
+        },
+        "scene": {
+          "description": "The scene name.",
+          "type": "string"
+        },
+        "setting": {
+          "description": "The setting being compared. Hide it until voting is complete.",
+          "type": "string"
+        },
+        "variants": {
+          "description": "The two variants. `first` is on the left in the straight order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VariantInfo"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        }
+      },
+      "required": [
+        "id",
+        "setting",
+        "scene",
+        "variants"
+      ]
+    },
+    "PairVariants": {
+      "description": "The two variants of a pair. Which is \"first\" and which is \"second\" is arbitrary but fixed.",
+      "type": "object",
+      "properties": {
+        "first": {
+          "description": "The variant shown on the left when the order is [`Order::Straight`].",
+          "$ref": "#/$defs/VariantId"
+        },
+        "second": {
+          "description": "The variant shown on the right when the order is [`Order::Straight`].",
+          "$ref": "#/$defs/VariantId"
+        }
+      },
+      "required": [
+        "first",
+        "second"
+      ]
+    },
+    "PairVotesInput": {
+      "description": "The votes of one pair as the interface records them.",
+      "type": "object",
+      "properties": {
+        "pair_id": {
+          "description": "The pair these votes belong to.",
+          "$ref": "#/$defs/PairId"
+        },
+        "variants": {
+          "description": "The two variants of the pair, in the pack's order.",
+          "$ref": "#/$defs/PairVariants"
+        },
+        "votes": {
+          "description": "Raw votes: screen position and the order shown.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RawVote"
+          }
+        }
+      },
+      "required": [
+        "pair_id",
+        "variants",
+        "votes"
+      ]
+    },
+    "RawChoice": {
+      "description": "What the player clicked, as a screen position.",
+      "oneOf": [
+        {
+          "description": "The left side looked better.",
+          "type": "string",
+          "const": "left"
+        },
+        {
+          "description": "The right side looked better.",
+          "type": "string",
+          "const": "right"
+        },
+        {
+          "description": "No preference.",
+          "type": "string",
+          "const": "tie"
+        }
+      ]
+    },
+    "RawVote": {
+      "description": "A vote as the interface records it: a screen position and the order shown.",
+      "type": "object",
+      "properties": {
+        "choice": {
+          "description": "What the player picked.",
+          "$ref": "#/$defs/RawChoice"
+        },
+        "order": {
+          "description": "Which variant was on which side.",
+          "$ref": "#/$defs/Order"
+        },
+        "repeat_index": {
+          "description": "Index of this vote within its pair, starting at zero.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "order",
+        "choice",
+        "repeat_index"
+      ]
+    },
+    "Reason": {
+      "description": "Why a setting resolved the way it did.\n\nThe declaration order is meaningful: resolved reasons come first, then unresolved reasons\nfrom most to least severe. When several pairs are unresolved, the lowest reason is reported.",
+      "oneOf": [
+        {
+          "description": "Every pair preferred the same variant.",
+          "type": "string",
+          "const": "preference"
+        },
+        {
+          "description": "Some pairs preferred one variant and the rest tied.",
+          "type": "string",
+          "const": "preference_one_scene"
+        },
+        {
+          "description": "Every pair tied and the cheaper variant is not worse at p99.",
+          "type": "string",
+          "const": "tie_lower_cost"
+        },
+        {
+          "description": "A pair received different variants across its votes.",
+          "type": "string",
+          "const": "conflict"
+        },
+        {
+          "description": "A pair received a variant preference once and a tie another time.",
+          "type": "string",
+          "const": "inconsistent"
+        },
+        {
+          "description": "A pair has fewer than two votes, or no vote in the opposite order.",
+          "type": "string",
+          "const": "insufficient_votes"
+        },
+        {
+          "description": "Different pairs preferred different variants.",
+          "type": "string",
+          "const": "scene_conflict"
+        },
+        {
+          "description": "Every pair tied, but the cheaper variant has a worse p99.",
+          "type": "string",
+          "const": "mixed_tradeoff"
+        },
+        {
+          "description": "Every pair tied and timing data is missing.",
+          "type": "string",
+          "const": "no_timing"
+        },
+        {
+          "description": "Every pair tied and the medians are equal.",
+          "type": "string",
+          "const": "no_cost_difference"
+        }
+      ]
+    },
+    "ResolveInput": {
+      "description": "Input for resolving one setting.",
+      "type": "object",
+      "properties": {
+        "costs": {
+          "description": "Timing summaries, when available.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SettingCosts"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pairs": {
+          "description": "One entry per pair of this setting.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PairVotesInput"
+          }
+        },
+        "setting": {
+          "description": "Key of the setting.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "setting",
+        "pairs"
+      ]
+    },
+    "SettingCosts": {
+      "description": "Timing summaries for the variants of one setting.",
+      "type": "object",
+      "properties": {
+        "scope": {
+          "description": "Where the numbers came from.",
+          "$ref": "#/$defs/TimingScope"
+        },
+        "variants": {
+          "description": "Cost per variant.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/VariantCost"
+          }
+        }
+      },
+      "required": [
+        "scope",
+        "variants"
+      ]
+    },
+    "SettingResolution": {
+      "description": "The outcome for one setting.",
+      "type": "object",
+      "properties": {
+        "candidate": {
+          "description": "The suggested variant, present exactly when the reason is a resolved one.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VariantId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "description": "Why the setting resolved this way.",
+          "$ref": "#/$defs/Reason"
+        },
+        "scope": {
+          "description": "Scope of the timing data that was supplied, if any.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimingScope"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "setting": {
+          "description": "Key of the setting.",
+          "type": "string"
+        },
+        "verification": {
+          "description": "Always unverified at this stage.",
+          "$ref": "#/$defs/Verification"
+        }
+      },
+      "required": [
+        "setting",
+        "reason",
+        "verification"
+      ]
+    },
+    "Success": {
+      "description": "The success side of an envelope.",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "description": "Always true.",
+          "type": "boolean"
+        },
+        "value": {
+          "description": "The result.",
+          "$ref": "#/$defs/Versions"
+        }
+      },
+      "required": [
+        "ok",
+        "value"
+      ]
+    },
+    "Success2": {
+      "description": "The success side of an envelope.",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "description": "Always true.",
+          "type": "boolean"
+        },
+        "value": {
+          "description": "The result.",
+          "$ref": "#/$defs/PackInfo"
+        }
+      },
+      "required": [
+        "ok",
+        "value"
+      ]
+    },
+    "Success3": {
+      "description": "The success side of an envelope.",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "description": "Always true.",
+          "type": "boolean"
+        },
+        "value": {
+          "description": "The result.",
+          "$ref": "#/$defs/SettingResolution"
+        }
+      },
+      "required": [
+        "ok",
+        "value"
+      ]
+    },
+    "TimingScope": {
+      "description": "Where timing numbers came from.",
+      "oneOf": [
+        {
+          "description": "Measured on other hardware. Must not be presented as the player's own performance.",
+          "type": "string",
+          "const": "reference"
+        },
+        {
+          "description": "Measured on the player's own hardware.",
+          "type": "string",
+          "const": "local"
+        }
+      ]
+    },
+    "VariantCost": {
+      "description": "Summary of presentation intervals for one variant, in milliseconds.",
+      "type": "object",
+      "properties": {
+        "median_ms": {
+          "description": "Median interval.",
+          "type": "number",
+          "format": "double"
+        },
+        "p99_ms": {
+          "description": "Nearest-rank 99th percentile interval.",
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "median_ms",
+        "p99_ms"
+      ]
+    },
+    "VariantId": {
+      "description": "Opaque identifier of one variant of a pair, such as `high` or `ultra`.",
+      "type": "string"
+    },
+    "VariantInfo": {
+      "description": "One variant of a pair. The identifier is internal and must not be shown before voting.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Opaque identifier, used when sending votes back.",
+          "$ref": "#/$defs/VariantId"
+        },
+        "media": {
+          "description": "The media to show.",
+          "$ref": "#/$defs/MediaInfo"
+        }
+      },
+      "required": [
+        "id",
+        "media"
+      ]
+    },
+    "Verification": {
+      "description": "Verification state of a result.\n\nThe policy module can only produce [`Verification::Unverified`]. Verification requires a\nmeasured full-preset run, which belongs to the report module. There is deliberately no\npredicted combined FPS anywhere in this module.",
+      "oneOf": [
+        {
+          "description": "Not verified on local hardware.",
+          "type": "string",
+          "const": "unverified"
+        }
+      ]
+    },
+    "Versions": {
+      "description": "Format identifiers supported by this build.",
+      "type": "object",
+      "properties": {
+        "core_version": {
+          "description": "Version of this build of the core.",
+          "type": "string"
+        },
+        "pack_schema": {
+          "description": "Pack manifest format.",
+          "type": "string"
+        },
+        "report_schema": {
+          "description": "Report format.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pack_schema",
+        "report_schema",
+        "core_version"
+      ]
+    }
+  }
+}
