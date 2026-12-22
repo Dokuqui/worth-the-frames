@@ -19,6 +19,7 @@ cargo test --workspace
 cargo deny check
 
 pnpm install
+pnpm build:wasm
 pnpm lint
 pnpm typecheck
 pnpm test

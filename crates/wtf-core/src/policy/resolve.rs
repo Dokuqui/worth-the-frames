@@ -3,7 +3,7 @@
 use std::cmp::Ordering;
 
 use super::types::{
-    Choice, Order, PairVotes, PolicyError, Reason, Resolution, SettingInput, VariantCost,
+    Choice, Order, PairVotes, PolicyError, Reason, SettingInput, SettingResolution, VariantCost,
     VariantId, Verification,
 };
 
@@ -17,14 +17,14 @@ enum PairOutcome {
 
 /// Resolves one setting from the votes of its pairs and, optionally, timing summaries.
 ///
-/// Unresolved settings are a normal result: the returned [`Resolution`] has no candidate and
+/// Unresolved settings are a normal result: the returned [`SettingResolution`] has no candidate and
 /// says why. Errors are reserved for inconsistent input.
 ///
 /// # Errors
 ///
 /// Returns a [`PolicyError`] when a pair has identical variants, a vote names a variant outside
 /// its pair, pairs of one setting use different variants, or a timing is not a positive number.
-pub fn resolve_setting(input: &SettingInput) -> Result<Resolution, PolicyError> {
+pub fn resolve_setting(input: &SettingInput) -> Result<SettingResolution, PolicyError> {
     let Some(first_pair) = input.pairs.first() else {
         return Ok(finish(input, None, Reason::InsufficientVotes));
     };
@@ -80,8 +80,8 @@ pub fn resolve_setting(input: &SettingInput) -> Result<Resolution, PolicyError> 
     }
 }
 
-fn finish(input: &SettingInput, candidate: Option<VariantId>, reason: Reason) -> Resolution {
-    Resolution {
+fn finish(input: &SettingInput, candidate: Option<VariantId>, reason: Reason) -> SettingResolution {
+    SettingResolution {
         setting: input.setting.clone(),
         candidate,
         reason,
@@ -148,7 +148,7 @@ fn valid_cost(variant: &VariantId, cost: &VariantCost) -> Result<(), PolicyError
 }
 
 /// Every pair tied: choose the cheaper variant, but only if its p99 is no worse.
-fn resolve_tie(input: &SettingInput) -> Result<Resolution, PolicyError> {
+fn resolve_tie(input: &SettingInput) -> Result<SettingResolution, PolicyError> {
     let Some(variants) = input.pairs.first().map(|pair| &pair.variants) else {
         return Ok(finish(input, None, Reason::InsufficientVotes));
     };

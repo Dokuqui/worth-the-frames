@@ -62,7 +62,7 @@ All rules that must be trustworthy live in `wtf-core`, which does no I/O. The br
 
 ## Boundaries
 
-- **WASM bridge:** JSON strings in, JSON strings out. The bridge holds no rules.
+- **WASM bridge:** JSON strings in, JSON strings out. The bridge holds no rules. Implemented, see [bridge.md](bridge.md).
 - **Storage:** votes and report state in browser storage. Media stays in the user-selected pack. Exports are versioned JSON without file paths.
 - **Privacy:** no uploads. Data files only, media restricted to local files, process names removed from shared reports.
 

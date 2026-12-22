@@ -5,6 +5,7 @@
 //!
 //! Modules:
 //!
+//! - [`bridge`]: the JSON boundary used by the browser app
 //! - [`pack`]: pack manifest, validation and JSON Schema
 //! - [`policy`]: side normalization, vote resolution and the tie rule
 //!
@@ -13,6 +14,7 @@
 //! - `metrics`: `PresentMon` CSV parsing and run statistics
 //! - `report`: preset assembly and versioned export
 
+pub mod bridge;
 pub mod pack;
 pub mod policy;
 
