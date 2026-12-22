@@ -14,7 +14,7 @@
     "typecheck": "pnpm -r typecheck",
     "build": "pnpm -r build",
     "test": "pnpm -r test && pnpm test:tools",
-    "test:tools": "node --test tools/png.test.mjs",
+    "test:tools": "node --test tools/png.test.mjs && node tools/check-contrast.mjs",
     "demo-pack": "node tools/generate-demo-pack.mjs"
   },
   "devDependencies": {

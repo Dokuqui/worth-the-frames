@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { loadCore, type PackInfo } from "../bridge";
 import { loadPack } from "../pack/loadPack";
 import { readFolder } from "../pack/testing";
+import { AppFrame } from "./AppFrame";
 import { ErrorList } from "./ErrorList";
 import { LoaderScreen } from "./LoaderScreen";
 import { PackSummary } from "./PackSummary";
@@ -39,8 +40,9 @@ describe("PackSummary", () => {
     const html = renderToStaticMarkup(<PackSummary info={info} onReset={() => {}} />);
     expect(html).toContain("Demo pack");
     expect(html).toContain("CC0-1.0");
-    expect(html).toContain("6 comparisons");
-    expect(html).toContain("All 12 files match their checksums");
+    expect(html).toContain("6 comparisons are ready");
+    expect(html).toContain("Valid, 12 files verified");
+    expect(html).toContain("Shareable media");
   });
 
   it("does not reveal settings, scenes, variant names or file paths", () => {
@@ -56,15 +58,22 @@ describe("PackSummary", () => {
     const html = renderToStaticMarkup(
       <PackSummary info={{ ...info, redistributable: false }} onReset={() => {}} />,
     );
-    expect(html).toContain("No, local use only");
+    expect(html).toContain("Local use only");
+    expect(html).not.toContain("Shareable media");
   });
 
   it("uses the singular for one comparison", () => {
     const html = renderToStaticMarkup(
       <PackSummary info={{ ...info, pairs: info.pairs.slice(0, 1) }} onReset={() => {}} />,
     );
-    expect(html).toContain("is 1 comparison");
-    expect(html).not.toContain("are 1 comparisons");
+    expect(html).toContain("1 comparison is ready");
+    expect(html).not.toContain("1 comparisons");
+  });
+
+  it("offers a start button that stays disabled until the comparison screen exists", () => {
+    const html = renderToStaticMarkup(<PackSummary info={info} onReset={() => {}} />);
+    expect(html).toMatch(/<button[^>]*disabled[^>]*>Start comparing<\/button>/);
+    expect(html).toContain("Pick another folder");
   });
 });
 
@@ -82,6 +91,26 @@ describe("ErrorList", () => {
     expect(html).toContain("capture_mismatch");
     expect(html).toContain("media/a.png changed");
     expect(html).toContain('role="alert"');
+  });
+
+  it("explains how to fix the common problems", () => {
+    const html = renderToStaticMarkup(
+      <ErrorList errors={[{ code: "hash_mismatch", message: "media/a.png changed" }]} />,
+    );
+    expect(html).toContain("Restore the original file");
+  });
+
+  it("shows no fix line for a code it does not know", () => {
+    const html = renderToStaticMarkup(<ErrorList errors={[{ code: "other", message: "m" }]} />);
+    expect(html).not.toContain("error-fix");
+  });
+
+  it("uses a custom title when given", () => {
+    const html = renderToStaticMarkup(
+      <ErrorList title="The core could not be loaded" errors={[{ code: "x", message: "m" }]} />,
+    );
+    expect(html).toContain("The core could not be loaded");
+    expect(html).not.toContain("cannot be used as a pack");
   });
 
   it("uses the singular for one problem", () => {
@@ -110,7 +139,6 @@ describe("LoaderScreen", () => {
     );
     expect(html).toContain("Choose a pack folder");
     expect(html).toContain("nothing is sent anywhere");
-    expect(html).toContain("Core 0.0.0 ready");
     expect(html).not.toContain("disabled");
   });
 
@@ -124,7 +152,6 @@ describe("LoaderScreen", () => {
       />,
     );
     expect(html).toContain("disabled");
-    expect(html).toContain("Loading the core...");
   });
 
   it("disables the picker and shows progress while checking files", () => {
@@ -162,6 +189,40 @@ describe("LoaderScreen", () => {
         onReset={noop}
       />,
     );
-    expect(html).toContain("The core could not be loaded: wasm blocked");
+    expect(html).toContain("The core could not be loaded");
+    expect(html).toContain("wasm blocked");
+    expect(html).toContain("core_unavailable");
+  });
+});
+
+describe("AppFrame", () => {
+  const ready = { state: "ready", packSchema: "wtf.pack/v1", coreVersion: "0.0.0" } as const;
+
+  it("marks the current step and flags the later ones as unavailable", () => {
+    const html = renderToStaticMarkup(
+      <AppFrame core={ready} step="load">
+        <p>content</p>
+      </AppFrame>,
+    );
+    expect(html).toContain('aria-current="step"');
+    expect(html.match(/aria-current="step"/g)).toHaveLength(1);
+    expect(html.match(/\(not available yet\)/g)).toHaveLength(2);
+    expect(html).toContain("content");
+  });
+
+  it("reports the core status and the privacy promise in the footer", () => {
+    const html = renderToStaticMarkup(
+      <AppFrame core={ready} step="load">
+        <p>x</p>
+      </AppFrame>,
+    );
+    expect(html).toContain("Core 0.0.0 ready, pack format wtf.pack/v1.");
+    expect(html).toContain("Files stay on your machine.");
+    const loading = renderToStaticMarkup(
+      <AppFrame core={{ state: "loading" }} step="load">
+        <p>x</p>
+      </AppFrame>,
+    );
+    expect(loading).toContain("Loading the core...");
   });
 });

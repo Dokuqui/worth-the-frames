@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { loadCore, versions } from "./bridge";
-import { type CoreStatus, LoaderScreen, type Screen } from "./components/LoaderScreen";
+import { AppFrame } from "./components/AppFrame";
+import type { CoreStatus } from "./components/CoreStatusLine";
+import { LoaderScreen, type Screen } from "./components/LoaderScreen";
 import { entriesFromFileList } from "./pack/files";
 import { loadPack } from "./pack/loadPack";
 
@@ -79,12 +81,11 @@ export function App() {
   }, []);
 
   return (
-    <main className="shell">
-      <h1>Worth the Frames?</h1>
-      <p className="lead">
+    <AppFrame core={core} step="load">
+      <h1 className="headline">
         How much performance are you willing to sacrifice for graphics you can actually appreciate?
-      </p>
+      </h1>
       <LoaderScreen core={core} screen={screen} onPick={handlePick} onReset={handleReset} />
-    </main>
+    </AppFrame>
   );
 }

@@ -1,14 +1,9 @@
 import type { ErrorItem } from "../bridge";
 import type { LoadedPack, LoadProgress } from "../pack/loadPack";
+import type { CoreStatus } from "./CoreStatusLine";
 import { ErrorList } from "./ErrorList";
 import { PackPicker } from "./PackPicker";
 import { PackSummary } from "./PackSummary";
-
-/** Whether the Rust core has loaded. The picker waits for it. */
-export type CoreStatus =
-  | { state: "loading" }
-  | { state: "ready"; packSchema: string; coreVersion: string }
-  | { state: "failed"; message: string };
 
 /** What the loader screen is showing. */
 export type Screen =
@@ -29,6 +24,13 @@ export function LoaderScreen({ core, screen, onPick, onReset }: LoaderScreenProp
 
   return (
     <>
+      {core.state === "failed" && (
+        <ErrorList
+          title="The core could not be loaded"
+          errors={[{ code: "core_unavailable", message: core.message }]}
+        />
+      )}
+
       {screen.kind !== "loaded" && <PackPicker disabled={busy} onPick={onPick} />}
 
       {screen.kind === "loading" && (
@@ -46,13 +48,6 @@ export function LoaderScreen({ core, screen, onPick, onReset }: LoaderScreenProp
 
       {screen.kind === "failed" && <ErrorList errors={screen.errors} />}
       {screen.kind === "loaded" && <PackSummary info={screen.pack.info} onReset={onReset} />}
-
-      <p className="status" role="status">
-        {core.state === "loading" && "Loading the core..."}
-        {core.state === "ready" &&
-          `Core ${core.coreVersion} ready, pack format ${core.packSchema}.`}
-        {core.state === "failed" && `The core could not be loaded: ${core.message}`}
-      </p>
     </>
   );
 }

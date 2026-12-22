@@ -10,7 +10,7 @@ pnpm build:wasm
 pnpm --filter @wtf/web dev
 ```
 
-Open the address Vite prints, choose **Choose a pack folder** and pick `packs/demo`. You should see the pack's facts and "The pack is valid. All 12 files match their checksums, and there are 6 comparisons ready."
+Open the address Vite prints, choose **Choose a pack folder** and pick `packs/demo`. You should see the pack's facts, a "Valid, 12 files verified" chip, and "6 comparisons are ready". The "Start comparing" button is visible but disabled until the comparison screen exists.
 
 To see the error screen, copy `packs/demo` somewhere, change one image or delete `manifest.json`, and pick the copy.
 
@@ -50,5 +50,9 @@ The size limits protect the browser from a folder that is not a pack. They are g
 | `src/bridge.ts` | The typed wrapper around the Rust core. |
 | `src/pack/loadPack.ts` | Reads a folder, validates it, checks hashes. |
 | `src/pack/files.ts` | Turns the picker's files into relative paths. |
-| `src/components/` | The picker, summary and error list, and the screen that combines them. |
+| `src/components/` | The page frame with its step indicator and footer, the picker, summary and error list, and the screen that combines them. |
 | `src/App.tsx` | Holds the state and ignores results from an earlier pick. |
+
+## Look and feel
+
+Colours, spacing and type live as custom properties at the top of `src/styles.css`. The theme is dark by default and follows the system setting when it is light. Cards sit in a frame with viewfinder crop marks, and errors use the same frame in the error colour. `node tools/check-contrast.mjs` checks every text colour against WCAG AA (4.5:1) in both themes, and `pnpm test:tools` runs it. Animation is limited to a short hover fade, and only when the system has not asked for reduced motion.

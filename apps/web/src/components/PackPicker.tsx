@@ -20,7 +20,7 @@ export function PackPicker({ disabled, onPick }: PackPickerProps) {
   };
 
   return (
-    <div className="picker">
+    <section className="frame">
       <label className="picker-label" htmlFor="pack-folder">
         Choose a pack folder
       </label>
@@ -30,13 +30,14 @@ export function PackPicker({ disabled, onPick }: PackPickerProps) {
         webkitdirectory=""
         multiple
         disabled={disabled}
+        aria-describedby="pack-folder-hint"
         onChange={handleChange}
       />
-      <p className="hint">
+      <p id="pack-folder-hint" className="hint">
         Pick the folder that contains <code>manifest.json</code>. Your browser may call this
         uploading, but nothing is sent anywhere. The files are read on your machine and never leave
         it.
       </p>
-    </div>
+    </section>
   );
 }
