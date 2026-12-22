@@ -29,7 +29,7 @@ All rules that must be trustworthy live in `wtf-core`, which does no I/O. The br
 
 | Component | Responsibility |
 |---|---|
-| loader | Validate the pack manifest, media keys, timing provenance and allowed differences. |
+| loader | Validate the pack manifest, media keys, timing provenance and allowed differences. The manifest part is implemented as the `pack` module, see [pack-format.md](pack-format.md). Timing provenance comes with the metrics module. |
 | viewer | Show matched media at native size, randomize positions and record blind votes. Lives in the web app. |
 | metrics | Parse timing rows and summarize repeated warm runs. |
 | policy | Normalize sides, resolve votes and mark uncertain trade-offs. Implemented, see [policy.md](policy.md). |

@@ -1,0 +1,92 @@
+{
+  "schema": "wtf.pack/v1",
+  "id": "synthetic-demo",
+  "title": "Synthetic demo pack",
+  "game": {
+    "name": "Synthetic test scene",
+    "build": "0.0.0"
+  },
+  "rights": {
+    "media_license": "CC0-1.0",
+    "provenance": "Invented test data. No real media exists for this manifest.",
+    "redistributable": true
+  },
+  "pairs": [
+    {
+      "id": "shadows-alley",
+      "setting": "shadows",
+      "scene": "alley",
+      "variants": [
+        {
+          "id": "high",
+          "media": {
+            "path": "media/shadows-alley-high.png",
+            "kind": "image",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "capture": {
+            "resolution": { "width": 2560, "height": 1440 },
+            "codec": "png",
+            "route": "alley-route-1",
+            "tool": "synthetic 1.0"
+          },
+          "settings": { "shadows": "high", "textures": "high" }
+        },
+        {
+          "id": "ultra",
+          "media": {
+            "path": "media/shadows-alley-ultra.png",
+            "kind": "image",
+            "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          "capture": {
+            "resolution": { "width": 2560, "height": 1440 },
+            "codec": "png",
+            "route": "alley-route-1",
+            "tool": "synthetic 1.0"
+          },
+          "settings": { "shadows": "ultra", "textures": "high" }
+        }
+      ]
+    },
+    {
+      "id": "shadows-plaza",
+      "setting": "shadows",
+      "scene": "plaza",
+      "variants": [
+        {
+          "id": "high",
+          "media": {
+            "path": "media/shadows-plaza-high.mp4",
+            "kind": "video",
+            "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+          },
+          "capture": {
+            "resolution": { "width": 2560, "height": 1440 },
+            "frame_rate": 60,
+            "codec": "h264",
+            "route": "plaza-route-1",
+            "tool": "synthetic 1.0"
+          },
+          "settings": { "shadows": "high", "textures": "high" }
+        },
+        {
+          "id": "ultra",
+          "media": {
+            "path": "media/shadows-plaza-ultra.mp4",
+            "kind": "video",
+            "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+          },
+          "capture": {
+            "resolution": { "width": 2560, "height": 1440 },
+            "frame_rate": 60,
+            "codec": "h264",
+            "route": "plaza-route-1",
+            "tool": "synthetic 1.0"
+          },
+          "settings": { "shadows": "ultra", "textures": "high" }
+        }
+      ]
+    }
+  ]
+}
