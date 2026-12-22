@@ -6,7 +6,8 @@ The [MIT License](LICENSE) covers the source code in this repository. It does **
 
 - **Code, schemas and docs:** MIT.
 - **Synthetic fixtures** in `fixtures/`: invented test data, MIT.
-- **Packs and media:** none yet. Media is added only after its rights are confirmed (see below).
+- **The demo pack** in `packs/demo/`: procedural images made by `tools/generate-demo-pack.mjs`, released under CC0-1.0. They are not captured from a game.
+- **Other packs and media:** none. Media is added only after its rights are confirmed (see below).
 
 ## Rules for packs and media
 
@@ -15,9 +16,11 @@ The [MIT License](LICENSE) covers the source code in this repository. It does **
 3. **A license is stated per pack.** Demo content that the project owns or creates can use a permissive content license such as CC BY 4.0 or CC0. The chosen license is recorded in the pack manifest and in this file.
 4. **No personal data.** Timing files must not contain process names or paths that identify a person or machine. The tooling strips these from shared reports.
 
-## Planned demo content
+## Demo content
 
-A small demo scene built from assets the project owns, so a public pack can be redistributed without restrictions. The engine and the license are not decided yet.
+The demo pack exists to test the app with real files whose differences are known. It is synthetic on purpose, so it can be redistributed without restrictions. It says nothing about any real game.
+
+A pack made from a real game is a different matter. Keep it in a local folder outside git and set `redistributable` to `false` in its manifest. The app reads it the same way, and nothing leaves your machine. A demo scene built from assets the project owns, with a real engine, may follow. The engine and license are not decided yet.
 
 ## Third-party names
 

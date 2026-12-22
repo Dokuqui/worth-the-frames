@@ -61,9 +61,16 @@ Validation reports every problem it finds, not just the first.
 
 Extra files that the manifest does not name are ignored.
 
-## What it does not check yet
+## What the Rust loader leaves to the caller
 
-- **Hash verification.** The loader checks that a hash is well formed but does not compute it. That needs the file bytes and belongs to the caller, the CLI or the browser.
+The Rust core does no file access, so it checks that a hash is well formed but never computes one. The caller does that:
+
+- **The web app** reads the picked folder and compares each file's SHA-256 with the manifest before showing anything. See [web-app.md](web-app.md).
+- **The tests** check the demo pack's hashes against the real files.
+- **`wtf lint`** will do the same from the command line. It is not built yet.
+
+Still unchecked:
+
 - **Image dimensions and video properties.** The manifest states the resolution, codec and frame rate. Checking that the files agree needs `ffprobe` and is planned for `wtf lint`.
 - **Timing data.** Benchmark runs and PresentMon files are a separate format, added with the metrics module.
 
