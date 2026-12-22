@@ -4,7 +4,7 @@
 
 Worth the Frames? is an open-source project for finding out which graphics settings are worth their cost. You compare two versions of the same game scene without knowing which settings are on. Afterwards, the app shows what each choice costs in frame time and builds a personal settings plan from your own preferences.
 
-**Status: proposal.** Nothing here is built yet beyond the project skeleton. The first goal is a small pilot that tests one question: do people change their graphics settings after a blind comparison?
+**Status: early.** The core rules, the pack loader and the loader screen work. The voting flow is next. The first goal is a small pilot that tests one question: do people change their graphics settings after a blind comparison?
 
 ## Principles
 
@@ -24,7 +24,9 @@ A single Rust core holds every rule that must be trustworthy: pack validation, v
 | WASM bindings | `crates/wtf-wasm` | Narrow JSON-in, JSON-out bridge for the browser |
 | CLI | `crates/wtf-cli` | Pack builder and linter (binary name `wtf`) |
 | Web app | `apps/web` | Static browser UI |
-| Docs | `docs/` | Architecture, pack format, policy, bridge, capture recipe, decision records |
+| Packs | `packs/` | The synthetic CC0 demo pack. Real game packs stay local |
+| Tools | `tools/` | Demo pack generator, contrast check |
+| Docs | `docs/` | Architecture, pack format, policy, bridge, web app, capture recipe, decision records |
 | Schemas | `schemas/` | JSON Schema for packs and for the browser bridge, generated from the Rust types |
 
 See [docs/architecture.md](docs/architecture.md) for details.
@@ -52,13 +54,15 @@ pnpm --filter @wtf/web dev
 
 `pnpm build:wasm` has to run after cloning and after any change to the Rust bridge. See [docs/bridge.md](docs/bridge.md).
 
+To try the app, run the dev server, choose **Choose a pack folder** and pick `packs/demo`. See [docs/web-app.md](docs/web-app.md).
+
 ## Roadmap
 
 1. **Capture spike.** Produce one matched pair and check it blind.
 2. **Policy.** Vote resolution and the tie rule, tested against the fixtures. Implemented, see [docs/policy.md](docs/policy.md).
 3. **Pack loader.** Manifest validation and rejection of mismatched pairs. Implemented, see [docs/pack-format.md](docs/pack-format.md).
 4. **Bridge.** The browser calls the Rust core as WebAssembly. Implemented, see [docs/bridge.md](docs/bridge.md).
-5. **Viewer.** Randomized blind comparison with a reversed repeat.
+5. **Viewer.** Loading a pack folder with a checksum check is implemented, see [docs/web-app.md](docs/web-app.md). The randomized blind comparison with a reversed repeat is next.
 6. **Measurements and report.** PresentMon CSV import and preset export.
 7. **Pilot.** 20 players. Later phases depend on the result.
 

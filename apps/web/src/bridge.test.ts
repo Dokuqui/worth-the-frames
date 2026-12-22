@@ -1,6 +1,3 @@
-// Tests the typed bridge against the real WebAssembly build of the Rust core. Run
-// `pnpm build:wasm` first, which generates src/wasm and src/generated.
-
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadCore, readPack, resolveSetting, versions } from "./bridge";

@@ -20,6 +20,8 @@ coverage/
 /packs/**/media/
 /packs/**/timings/
 .local/
+# The demo pack is synthetic and CC0, so it is the one pack that is committed.
+!/packs/demo/media/
 
 # Editors and OS
 .DS_Store

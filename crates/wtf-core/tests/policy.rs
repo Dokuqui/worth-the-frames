@@ -77,8 +77,6 @@ fn standard_costs() -> SettingCosts {
     costs(TimingScope::Reference, cost(12.0, 17.0), cost(15.0, 20.0))
 }
 
-// --- Normalization ---------------------------------------------------------------------------
-
 #[test]
 fn same_underlying_choice_survives_a_side_swap() {
     let pair_variants = variants();
@@ -137,8 +135,6 @@ fn a_tie_stays_a_tie_in_either_order() {
         assert_eq!(raw.normalize(&pair_variants).choice, Choice::Tie);
     }
 }
-
-// --- Per pair --------------------------------------------------------------------------------
 
 #[test]
 fn a_single_vote_is_insufficient() {
@@ -211,8 +207,6 @@ fn a_conflict_is_reported_even_when_a_tie_is_also_present() {
     let result = resolve_setting(&input(pairs, None)).unwrap();
     assert_eq!(result.reason, Reason::Conflict);
 }
-
-// --- Per setting -----------------------------------------------------------------------------
 
 #[test]
 fn both_scenes_preferring_the_same_variant_is_a_preference() {
@@ -339,8 +333,6 @@ fn ties_with_equal_medians_have_no_cost_difference() {
     assert_eq!(result.candidate, None);
 }
 
-// --- Invariants ------------------------------------------------------------------------------
-
 #[test]
 fn results_are_never_verified() {
     let pairs = vec![pair("scene1", &[Choice::Tie, Choice::Tie])];
@@ -365,8 +357,6 @@ fn the_timing_scope_is_kept_on_the_result() {
     let none = resolve_setting(&input(vec![pair("scene1", &[Choice::Tie])], None)).unwrap();
     assert_eq!(none.scope, None);
 }
-
-// --- Invalid input ---------------------------------------------------------------------------
 
 #[test]
 fn identical_variants_are_rejected() {

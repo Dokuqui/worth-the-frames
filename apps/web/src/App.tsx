@@ -1,13 +1,16 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { loadCore, versions } from "./bridge";
-
-type CoreStatus =
-  | { state: "loading" }
-  | { state: "ready"; packSchema: string; coreVersion: string }
-  | { state: "failed"; message: string };
+import { AppFrame } from "./components/AppFrame";
+import type { CoreStatus } from "./components/CoreStatusLine";
+import { LoaderScreen, type Screen } from "./components/LoaderScreen";
+import { entriesFromFileList } from "./pack/files";
+import { loadPack } from "./pack/loadPack";
 
 export function App() {
   const [core, setCore] = useState<CoreStatus>({ state: "loading" });
+  const [screen, setScreen] = useState<Screen>({ kind: "idle" });
+  // Each pick gets a number, so a slow result from an earlier pick is ignored.
+  const latestPick = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -38,22 +41,51 @@ export function App() {
     };
   }, []);
 
+  const handlePick = useCallback((files: File[]) => {
+    latestPick.current += 1;
+    const pick = latestPick.current;
+    setScreen({ kind: "loading", progress: null });
+
+    loadPack(entriesFromFileList(files), {
+      onProgress: (progress) => {
+        if (pick === latestPick.current) {
+          setScreen({ kind: "loading", progress });
+        }
+      },
+    })
+      .then((result) => {
+        if (pick !== latestPick.current) return;
+        setScreen(
+          result.ok
+            ? { kind: "loaded", pack: result.pack }
+            : { kind: "failed", errors: result.errors },
+        );
+      })
+      .catch((error: unknown) => {
+        if (pick !== latestPick.current) return;
+        setScreen({
+          kind: "failed",
+          errors: [
+            {
+              code: "internal",
+              message: error instanceof Error ? error.message : String(error),
+            },
+          ],
+        });
+      });
+  }, []);
+
+  const handleReset = useCallback(() => {
+    latestPick.current += 1;
+    setScreen({ kind: "idle" });
+  }, []);
+
   return (
-    <main className="shell">
-      <h1>Worth the Frames?</h1>
-      <p className="lead">
+    <AppFrame core={core} step="load">
+      <h1 className="headline">
         How much performance are you willing to sacrifice for graphics you can actually appreciate?
-      </p>
-      <p>
-        This project is at the proposal stage. The blind comparison pilot is not built yet, and this
-        page shows no results.
-      </p>
-      <p className="status" role="status">
-        {core.state === "loading" && "Loading the core..."}
-        {core.state === "ready" &&
-          `Core ${core.coreVersion} ready, pack format ${core.packSchema}.`}
-        {core.state === "failed" && `The core could not be loaded: ${core.message}`}
-      </p>
-    </main>
+      </h1>
+      <LoaderScreen core={core} screen={screen} onPick={handlePick} onReset={handleReset} />
+    </AppFrame>
   );
 }
