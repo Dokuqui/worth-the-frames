@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifest",
+  "description": "A comparison pack manifest. Unknown fields are rejected so that typos are caught early.",
+  "type": "object",
+  "properties": {
+    "game": {
+      "description": "The game, or demo scene, the pack was captured from.",
+      "$ref": "#/$defs/Game"
+    },
+    "id": {
+      "description": "Identifier of the pack.",
+      "type": "string"
+    },
+    "pairs": {
+      "description": "The matched pairs.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Pair"
+      }
+    },
+    "rights": {
+      "description": "Who may do what with the media.",
+      "$ref": "#/$defs/Rights"
+    },
+    "schema": {
+      "description": "Format identifier. Must be `wtf.pack/v1`.",
+      "type": "string"
+    },
+    "title": {
+      "description": "Human-readable title.",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "game",
+    "rights",
+    "pairs"
+  ],
+  "$defs": {
+    "Capture": {
+      "description": "Capture configuration. Both variants of a pair must use the same one.",
+      "type": "object",
+      "properties": {
+        "codec": {
+          "description": "Codec or image format, such as `png` or `h264`.",
+          "type": "string"
+        },
+        "frame_rate": {
+          "description": "Frames per second. Required for video, optional for images.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "resolution": {
+          "description": "Capture resolution in pixels.",
+          "$ref": "#/$defs/Resolution"
+        },
+        "route": {
+          "description": "Identifier of the camera route that was followed.",
+          "type": "string"
+        },
+        "tool": {
+          "description": "The capture tool and its version.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "resolution",
+        "codec",
+        "route",
+        "tool"
+      ]
+    },
+    "Game": {
+      "description": "The game or scene that was captured.",
+      "type": "object",
+      "properties": {
+        "build": {
+          "description": "Build or version that was captured.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the game or demo scene.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "build"
+      ]
+    },
+    "Media": {
+      "description": "A media file inside the pack folder.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "Image or video.",
+          "$ref": "#/$defs/MediaKind"
+        },
+        "path": {
+          "description": "Relative path inside the pack folder, using forward slashes.",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "SHA-256 of the file as 64 lowercase hex digits.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "kind",
+        "sha256"
+      ]
+    },
+    "MediaKind": {
+      "description": "Whether a variant is a still image or a video clip.",
+      "oneOf": [
+        {
+          "description": "A lossless still image.",
+          "type": "string",
+          "const": "image"
+        },
+        {
+          "description": "A short video clip.",
+          "type": "string",
+          "const": "video"
+        }
+      ]
+    },
+    "Pair": {
+      "description": "Two variants of one setting in one matched scene.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Identifier of the pair, unique within the pack.",
+          "$ref": "#/$defs/PairId"
+        },
+        "scene": {
+          "description": "Name of the scene, such as `alley`.",
+          "type": "string"
+        },
+        "setting": {
+          "description": "The single setting that differs between the variants.",
+          "type": "string"
+        },
+        "variants": {
+          "description": "Exactly two variants.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Variant"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "setting",
+        "scene",
+        "variants"
+      ]
+    },
+    "PairId": {
+      "description": "Identifier of a pair, unique within a pack.",
+      "type": "string"
+    },
+    "Resolution": {
+      "description": "A resolution in pixels.",
+      "type": "object",
+      "properties": {
+        "height": {
+          "description": "Height in pixels.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "width": {
+          "description": "Width in pixels.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height"
+      ]
+    },
+    "Rights": {
+      "description": "Rights and provenance of the media. See `ASSETS.md`.",
+      "type": "object",
+      "properties": {
+        "media_license": {
+          "description": "License of the media, such as `CC0-1.0`, or `local-only` for a pack that must not be shared.",
+          "type": "string"
+        },
+        "provenance": {
+          "description": "Who captured the media and how.",
+          "type": "string"
+        },
+        "redistributable": {
+          "description": "Whether the media may be redistributed with the pack.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "media_license",
+        "provenance",
+        "redistributable"
+      ]
+    },
+    "Variant": {
+      "description": "One side of a pair.",
+      "type": "object",
+      "properties": {
+        "capture": {
+          "description": "How the media was captured.",
+          "$ref": "#/$defs/Capture"
+        },
+        "id": {
+          "description": "Identifier of the variant. Must not be shown to the player before voting.",
+          "$ref": "#/$defs/VariantId"
+        },
+        "media": {
+          "description": "The captured media.",
+          "$ref": "#/$defs/Media"
+        },
+        "settings": {
+          "description": "Every game setting that was in effect, by key. Must differ between the variants only in\nthe pair's declared setting.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "media",
+        "capture",
+        "settings"
+      ]
+    },
+    "VariantId": {
+      "description": "Opaque identifier of one variant of a pair, such as `high` or `ultra`.",
+      "type": "string"
+    }
+  }
+}

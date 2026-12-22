@@ -5,15 +5,15 @@
 //!
 //! Modules:
 //!
+//! - [`pack`]: pack manifest, validation and JSON Schema
 //! - [`policy`]: side normalization, vote resolution and the tie rule
 //!
 //! Planned modules, added one milestone at a time:
 //!
-//! - `schema`: pack and report types
-//! - `loader`: manifest validation and allowed-difference rules
 //! - `metrics`: `PresentMon` CSV parsing and run statistics
 //! - `report`: preset assembly and versioned export
 
+pub mod pack;
 pub mod policy;
 
 /// Identifier of the comparison pack manifest format.
