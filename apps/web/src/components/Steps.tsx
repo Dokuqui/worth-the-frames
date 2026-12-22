@@ -10,7 +10,6 @@ interface StepsProps {
   current: StepId;
 }
 
-/** The three stages of a session. Only the current one is available so far. */
 export function Steps({ current }: StepsProps) {
   const currentIndex = STEPS.findIndex((step) => step.id === current);
   return (

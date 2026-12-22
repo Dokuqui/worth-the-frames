@@ -4,7 +4,7 @@
 
 Worth the Frames? is an open-source project for finding out which graphics settings are worth their cost. You compare two versions of the same game scene without knowing which settings are on. Afterwards, the app shows what each choice costs in frame time and builds a personal settings plan from your own preferences.
 
-**Status: proposal.** Nothing here is built yet beyond the project skeleton. The first goal is a small pilot that tests one question: do people change their graphics settings after a blind comparison?
+**Status: early.** The core rules, the pack loader and the loader screen work. The voting flow is next. The first goal is a small pilot that tests one question: do people change their graphics settings after a blind comparison?
 
 ## Principles
 
@@ -25,7 +25,7 @@ A single Rust core holds every rule that must be trustworthy: pack validation, v
 | CLI | `crates/wtf-cli` | Pack builder and linter (binary name `wtf`) |
 | Web app | `apps/web` | Static browser UI |
 | Packs | `packs/` | The synthetic CC0 demo pack. Real game packs stay local |
-| Tools | `tools/` | The demo pack generator |
+| Tools | `tools/` | Demo pack generator, contrast check |
 | Docs | `docs/` | Architecture, pack format, policy, bridge, web app, capture recipe, decision records |
 | Schemas | `schemas/` | JSON Schema for packs and for the browser bridge, generated from the Rust types |
 

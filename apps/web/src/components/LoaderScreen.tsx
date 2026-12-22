@@ -5,7 +5,6 @@ import { ErrorList } from "./ErrorList";
 import { PackPicker } from "./PackPicker";
 import { PackSummary } from "./PackSummary";
 
-/** What the loader screen is showing. */
 export type Screen =
   | { kind: "idle" }
   | { kind: "loading"; progress: LoadProgress | null }

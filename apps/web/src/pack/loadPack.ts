@@ -1,9 +1,3 @@
-// Loads a pack from a picked folder: reads the manifest, asks the Rust core to validate it, and
-// checks every media file against the SHA-256 in the manifest.
-//
-// The rules about packs live in Rust. This file only reads files and compares hashes, because
-// the core does no file access.
-
 import { type ErrorItem, type PackInfo, readPack } from "../bridge";
 import { loadError } from "./errors";
 import {
@@ -16,28 +10,22 @@ import {
 } from "./files";
 import { sha256Hex } from "./sha256";
 
-/** A pack that passed validation and whose files all match their hashes. */
 export interface LoadedPack {
   info: PackInfo;
-  /** The picked files by relative path, kept so the viewer can show them. */
   files: ReadonlyMap<string, PackFile>;
 }
 
 export type LoadResult = { ok: true; pack: LoadedPack } | { ok: false; errors: ErrorItem[] };
 
 export interface LoadProgress {
-  /** Files hashed so far. */
   done: number;
-  /** Files to hash. */
   total: number;
 }
 
 export interface LoadOptions {
-  /** Called after each file is hashed. */
   onProgress?: (progress: LoadProgress) => void;
 }
 
-/** Reads, validates and hash-checks the pack in a picked folder. */
 export async function loadPack(
   entries: readonly FolderEntry[],
   options: LoadOptions = {},

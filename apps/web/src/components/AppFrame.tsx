@@ -8,7 +8,6 @@ interface AppFrameProps {
   children: ReactNode;
 }
 
-/** The page around every screen: header with the steps, the content, and a footer. */
 export function AppFrame({ core, step, children }: AppFrameProps) {
   return (
     <div className="page">

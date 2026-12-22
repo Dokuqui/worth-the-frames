@@ -2,11 +2,9 @@ import type { ErrorItem } from "../bridge";
 
 interface ErrorListProps {
   errors: readonly ErrorItem[];
-  /** The heading. Defaults to the text for a folder that cannot be used. */
   title?: string;
 }
 
-/** What to do about the problems people are most likely to meet. */
 const FIXES: Readonly<Record<string, string>> = {
   no_manifest: "Pick the folder that directly contains manifest.json.",
   missing_media: "Add the missing file next to the manifest, at the path it names.",
@@ -17,7 +15,6 @@ const FIXES: Readonly<Record<string, string>> = {
   undeclared_difference: "Both versions may differ only in the setting the comparison names.",
 };
 
-/** Every problem found with a folder. Messages are plain text, so React escapes them. */
 export function ErrorList({
   errors,
   title = "This folder cannot be used as a pack",
@@ -33,7 +30,6 @@ export function ErrorList({
         {errors.map((error, index) => {
           const fix = FIXES[error.code];
           return (
-            // The list is rebuilt on every load, so the index is a stable key here.
             // biome-ignore lint/suspicious/noArrayIndexKey: errors have no unique id
             <li key={`${error.code}-${index}`}>
               <code className="error-code">{error.code}</code>

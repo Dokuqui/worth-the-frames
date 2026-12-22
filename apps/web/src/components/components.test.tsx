@@ -1,6 +1,3 @@
-// Tests of the loader screen's components. They render to static HTML, which needs no browser
-// DOM, and check what the player is shown, above all that nothing reveals which side is which.
-
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -26,7 +23,6 @@ beforeAll(async () => {
   info = result.pack.info;
 });
 
-/** Words that would tell the player what a comparison changes or which side is which. */
 function revealingWords(pack: PackInfo): string[] {
   const settings = pack.settings;
   const scenes = pack.pairs.map((pair) => pair.scene);

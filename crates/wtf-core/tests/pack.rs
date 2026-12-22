@@ -54,8 +54,6 @@ fn variant_id(name: &str) -> VariantId {
     VariantId::new(name)
 }
 
-// --- A valid pack ----------------------------------------------------------------------------
-
 #[test]
 fn the_fixture_is_a_valid_pack() {
     let pack = load(&manifest()).unwrap();
@@ -88,8 +86,6 @@ fn an_image_pair_does_not_need_a_frame_rate() {
     assert!(manifest()["pairs"][0]["variants"][0]["capture"]["frame_rate"].is_null());
     assert!(load(&manifest()).is_ok());
 }
-
-// --- Reading ---------------------------------------------------------------------------------
 
 #[test]
 fn text_that_is_not_json_is_a_parse_error() {
@@ -129,8 +125,6 @@ fn unknown_fields_are_rejected() {
     ));
 }
 
-// --- Header ----------------------------------------------------------------------------------
-
 #[test]
 fn empty_header_text_is_rejected() {
     let mut value = manifest();
@@ -164,8 +158,6 @@ fn a_pack_without_pairs_is_rejected() {
     set(&mut value, "/pairs", json!([]));
     assert_eq!(errors_of(&value), vec![PackError::NoPairs]);
 }
-
-// --- Pairs and variants ----------------------------------------------------------------------
 
 #[test]
 fn duplicate_pair_ids_are_rejected() {
@@ -242,8 +234,6 @@ fn the_same_variants_listed_in_the_other_order_are_accepted() {
         .reverse();
     assert!(load(&value).is_ok());
 }
-
-// --- One declared difference (acceptance case 3) ---------------------------------------------
 
 #[test]
 fn a_pair_that_changes_shadows_and_resolution_is_rejected() {
@@ -395,8 +385,6 @@ fn the_declared_setting_must_actually_change() {
     );
 }
 
-// --- Capture values --------------------------------------------------------------------------
-
 #[test]
 fn a_video_needs_a_frame_rate() {
     let mut value = manifest();
@@ -444,8 +432,6 @@ fn unusable_capture_values_are_rejected() {
         );
     }
 }
-
-// --- Media -----------------------------------------------------------------------------------
 
 #[test]
 fn unsafe_media_paths_are_rejected() {
@@ -522,8 +508,6 @@ fn two_variants_sharing_one_file_are_rejected() {
         path: "media/shadows-alley-high.png".to_owned()
     }));
 }
-
-// --- Reporting -------------------------------------------------------------------------------
 
 #[test]
 fn all_problems_are_reported_together() {

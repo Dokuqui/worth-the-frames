@@ -1,10 +1,4 @@
-// Writes the demo pack to a folder: manifest.json and media/*.png.
-//
-//   node tools/generate-demo-pack.mjs [outDir]
-//
-// The default folder is packs/demo. The pixels are the same on every machine. The PNG bytes, and
-// so the hashes in the manifest, can change when the zlib version changes, so regenerate the
-// whole folder together and commit it as one.
+// Usage: node tools/generate-demo-pack.mjs [outDir]
 
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

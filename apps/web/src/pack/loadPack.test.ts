@@ -1,6 +1,3 @@
-// Tests the folder loader against the real WebAssembly core and the committed demo pack.
-// Run `pnpm build:wasm` first.
-
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadCore } from "../bridge";

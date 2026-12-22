@@ -1,8 +1,3 @@
-// A small PNG encoder and decoder for 8-bit RGB images, using only Node built-ins.
-//
-// It exists so the demo pack generator needs no dependencies. The decoder reads what the encoder
-// writes, and also standard non-interlaced 8-bit RGB files.
-
 import { crc32, deflateSync, inflateSync } from "node:zlib";
 
 const SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -17,7 +12,6 @@ function chunk(type, data) {
   return Buffer.concat([length, body, checksum]);
 }
 
-/** Cost of a filtered row: the sum of the bytes read as signed numbers. Lower compresses better. */
 function rowCost(row) {
   let cost = 0;
   for (const value of row) {
@@ -26,15 +20,6 @@ function rowCost(row) {
   return cost;
 }
 
-/**
- * Encodes 8-bit RGB pixels as a PNG. The row filter is chosen per row, so the output is smaller
- * but the same on every machine for the same input and the same zlib.
- *
- * @param {number} width
- * @param {number} height
- * @param {Uint8Array} rgb `width * height * 3` bytes
- * @returns {Buffer}
- */
 export function encodePng(width, height, rgb) {
   const stride = width * BYTES_PER_PIXEL;
   if (rgb.length !== stride * height) {
@@ -92,12 +77,6 @@ function paeth(a, b, c) {
   return pb <= pc ? b : c;
 }
 
-/**
- * Decodes a non-interlaced 8-bit RGB PNG.
- *
- * @param {Uint8Array} bytes
- * @returns {{ width: number, height: number, rgb: Uint8Array }}
- */
 export function decodePng(bytes) {
   const data = Buffer.from(bytes);
   if (!data.subarray(0, 8).equals(SIGNATURE)) {

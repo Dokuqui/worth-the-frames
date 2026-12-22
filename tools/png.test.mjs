@@ -1,6 +1,3 @@
-// Tests of the PNG encoder and decoder, using the Node test runner:
-//   node --test tools/png.test.mjs
-
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";

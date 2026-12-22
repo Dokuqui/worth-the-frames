@@ -1,7 +1,3 @@
-// Checks that the committed demo images differ the way the generator designed them to: two
-// settings with a visible difference, and one setting that is deliberately invisible. That is
-// what lets the voting flow be tested for both a preference and a tie.
-
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { decodePng } from "../../../../tools/png.mjs";
@@ -55,7 +51,6 @@ describe("demo images", () => {
   });
 
   it("every other setting is identical across the pair's baseline", () => {
-    // The high variant of every setting is the same baseline image for a given scene.
     for (const scene of ["alley", "plaza"]) {
       const baseline = readFileSync(new URL(`shadows-${scene}-high.png`, mediaDir));
       for (const setting of ["reflections", "texture_filtering"]) {

@@ -16,11 +16,9 @@ The [MIT License](LICENSE) covers the source code in this repository. It does **
 3. **A license is stated per pack.** Demo content that the project owns or creates can use a permissive content license such as CC BY 4.0 or CC0. The chosen license is recorded in the pack manifest and in this file.
 4. **No personal data.** Timing files must not contain process names or paths that identify a person or machine. The tooling strips these from shared reports.
 
-## Demo content
+## Real game footage
 
-The demo pack exists to test the app with real files whose differences are known. It is synthetic on purpose, so it can be redistributed without restrictions. It says nothing about any real game.
-
-A pack made from a real game is a different matter. Keep it in a local folder outside git and set `redistributable` to `false` in its manifest. The app reads it the same way, and nothing leaves your machine. A demo scene built from assets the project owns, with a real engine, may follow. The engine and license are not decided yet.
+A pack made from a real game stays in a local folder outside git, with `redistributable` set to `false`. The app reads it the same way, and nothing leaves your machine.
 
 ## Third-party names
 

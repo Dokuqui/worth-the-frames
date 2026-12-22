@@ -1,6 +1,4 @@
-// Checks that the text colours in apps/web/src/styles.css meet WCAG AA (4.5:1) on the
-// backgrounds they are drawn on, in both the dark and the light theme.
-// Run with: node tools/check-contrast.mjs
+// WCAG AA (4.5:1) check of the text colours in apps/web/src/styles.css, in both themes.
 
 import { readFileSync } from "node:fs";
 
@@ -33,7 +31,6 @@ export function ratio(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-// [text token, background token]
 const PAIRS = [
   ["text", "bg"],
   ["text", "surface"],

@@ -1,5 +1,4 @@
-/* Design tokens. Dark is the default and light follows the system setting.
-   Every text colour below is checked for contrast by tools/check-contrast.mjs. */
+/* Dark by default, light follows the system. Text colours are checked by tools/check-contrast.mjs. */
 :root {
   color-scheme: dark light;
 
@@ -72,8 +71,6 @@ body {
   white-space: nowrap;
 }
 
-/* Page frame */
-
 .page {
   display: flex;
   flex-direction: column;
@@ -119,8 +116,6 @@ body {
   margin: 0;
 }
 
-/* The question is the headline. */
-
 .headline {
   max-width: 24ch;
   margin: 0 0 var(--space-6);
@@ -130,8 +125,6 @@ body {
   letter-spacing: -0.028em;
   text-wrap: balance;
 }
-
-/* Steps */
 
 .steps {
   display: flex;
@@ -180,8 +173,6 @@ body {
   background: var(--accent);
   color: var(--on-accent);
 }
-
-/* The one distinctive element: a card framed by viewfinder crop marks. */
 
 .frame {
   --mark: var(--text);
@@ -250,8 +241,6 @@ body {
   margin: 0 0 var(--space-4);
 }
 
-/* Chips */
-
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -284,8 +273,6 @@ body {
   color: var(--muted);
 }
 
-/* Pack facts */
-
 .facts {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -300,8 +287,6 @@ body {
 .facts dd {
   margin: 0;
 }
-
-/* Buttons and the folder picker */
 
 button,
 input[type="file"]::file-selector-button {
@@ -390,8 +375,6 @@ code {
   font-family: var(--mono);
   font-size: 0.875em;
 }
-
-/* Progress and errors */
 
 .progress {
   max-width: 46rem;

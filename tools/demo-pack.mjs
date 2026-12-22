@@ -1,17 +1,9 @@
-// Builds the demo pack in memory: the images, their hashes and the manifest.
-
 import { createHash } from "node:crypto";
 import { HEIGHT, LEVELS, levelsFor, renderScene, SCENES, SETTINGS, WIDTH } from "./demo-scene.mjs";
 import { encodePng } from "./png.mjs";
 
 const TOOL = "wtf-demo-generator 1.0";
 
-/**
- * Renders every image and builds the manifest.
- *
- * @returns {{ manifest: object, files: Map<string, Buffer> }} the manifest and the PNG bytes by
- *   relative path
- */
 export function buildDemoPack() {
   const files = new Map();
   const pairs = [];

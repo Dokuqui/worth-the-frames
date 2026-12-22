@@ -1,9 +1,7 @@
 import type { ChangeEvent } from "react";
 
 interface PackPickerProps {
-  /** True while the core is loading or a pack is being checked. */
   disabled: boolean;
-  /** Called with the files of the picked folder. */
   onPick: (files: File[]) => void;
 }
 

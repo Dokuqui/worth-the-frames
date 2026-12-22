@@ -34,8 +34,6 @@ fn codes(result: &Value) -> Vec<&str> {
         .collect()
 }
 
-// --- versions --------------------------------------------------------------------------------
-
 #[test]
 fn versions_reports_the_supported_formats() {
     let result = parse(&bridge::versions());
@@ -44,8 +42,6 @@ fn versions_reports_the_supported_formats() {
     assert_eq!(result["value"]["report_schema"], json!("wtf.report/v1"));
     assert!(result["value"]["core_version"].is_string());
 }
-
-// --- read_pack -------------------------------------------------------------------------------
 
 #[test]
 fn a_valid_pack_comes_back_as_pack_info() {
@@ -124,8 +120,6 @@ fn a_bad_media_list_is_an_invalid_input_error() {
         assert_eq!(codes(&result), vec!["invalid_input"], "{bad}");
     }
 }
-
-// --- resolve_setting -------------------------------------------------------------------------
 
 fn resolve_input(votes: &Value, costs: &Value) -> String {
     json!({
@@ -262,8 +256,6 @@ fn an_unknown_choice_is_an_invalid_input_error() {
     assert_eq!(codes(&result), vec!["invalid_input"]);
 }
 
-// --- Error codes -----------------------------------------------------------------------------
-
 #[test]
 fn every_pack_error_has_a_distinct_snake_case_code() {
     use std::collections::BTreeSet;
@@ -353,8 +345,6 @@ fn every_pack_error_has_a_distinct_snake_case_code() {
         );
     }
 }
-
-// --- Schema ----------------------------------------------------------------------------------
 
 fn schema_path() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../schemas/wtf.bridge.v1.schema.json")

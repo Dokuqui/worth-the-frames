@@ -1,6 +1,6 @@
 # Policy: how votes become a setting recommendation
 
-Status: implemented in `crates/wtf-core/src/policy`. The rules below are a proposal for the pilot and are open to revision once there is data. Rows marked *provisional* depend on open questions.
+Status: implemented in `crates/wtf-core/src/policy`. Rows marked *provisional* may change once there is pilot data.
 
 The policy module turns votes and, optionally, timing summaries into one of two things for each setting: a candidate variant with a reason, or "unresolved" with a reason. It never predicts a combined FPS and never marks a result as verified (see [ADR 0002](adr/0002-no-extrapolated-fps.md)).
 
@@ -57,7 +57,6 @@ All pairs of a setting must use the same two variants. Otherwise the input is an
 
 When several pairs are unresolved, the reported reason is the most severe one, in this order: `conflict`, `inconsistent`, `insufficient_votes`. The result does not depend on the order in which pairs are listed.
 
-`preference_one_scene` bears on the open question of whether preference differs between static and moving scenes. It keeps a preference seen in some scenes and a tie in the others, and does not claim the preference holds everywhere.
 
 ## Rules that always hold
 

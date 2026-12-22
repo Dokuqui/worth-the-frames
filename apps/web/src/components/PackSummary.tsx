@@ -19,13 +19,6 @@ function CheckIcon() {
   );
 }
 
-/**
- * What the player sees after a pack loads.
- *
- * This screen is deliberately blind. It shows how many comparisons there are, but never which
- * settings they compare, the variant names, the scene names or any file path, because those
- * would tell the player which side is which before they have voted.
- */
 export function PackSummary({ info, onReset }: PackSummaryProps) {
   const comparisons = info.pairs.length;
   const files = comparisons * 2;

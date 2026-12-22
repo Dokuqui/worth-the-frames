@@ -1,8 +1,8 @@
 # Pack format
 
-Status: implemented in `crates/wtf-core/src/pack` as `wtf.pack/v1`. This is a proposal for the pilot and is open to revision.
+Status: implemented in `crates/wtf-core/src/pack` as `wtf.pack/v1`.
 
-A pack is a **folder** with a `manifest.json` next to its media. The loader does no file access. The caller passes the manifest text and the list of media paths it found, so the same code runs in the browser and in the CLI. Packaging a folder as a zip can be added later as a thin wrapper.
+A pack is a **folder** with a `manifest.json` next to its media. The loader does no file access. The caller passes the manifest text and the list of media paths it found, so the same code runs in the browser and in the CLI.
 
 ```
 my-pack/
@@ -12,7 +12,7 @@ my-pack/
    └─ shadows-alley-ultra.png
 ```
 
-A complete example is [`fixtures/pack-manifest.json`](../fixtures/pack-manifest.json). The JSON Schema is [`schemas/wtf.pack.v1.schema.json`](../schemas/wtf.pack.v1.schema.json). Point your editor at it to get completion and validation while authoring.
+A complete example is [`fixtures/pack-manifest.json`](../fixtures/pack-manifest.json). The JSON Schema is [`schemas/wtf.pack.v1.schema.json`](../schemas/wtf.pack.v1.schema.json).
 
 ## The central rule
 

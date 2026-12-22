@@ -76,8 +76,6 @@ fn the_folder_holds_only_what_the_manifest_names() {
     assert_eq!(found, named);
 }
 
-// --- SHA-256 (FIPS 180-4), small and for tests only ------------------------------------------
-
 const K: [u32; 64] = [
     0x428a_2f98,
     0x7137_4491,

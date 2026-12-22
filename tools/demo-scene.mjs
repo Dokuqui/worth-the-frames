@@ -1,21 +1,7 @@
-// Renders the synthetic scenes of the demo pack.
-//
-// The scenes are flat 2D "city blocks" with a sky, a ground, buildings and three togglable
-// effects. They are not a real game. They exist so the loader and the voting flow can be tried
-// with real files that have a known difference:
-//
-//   shadows            high: hard-edged shadows       ultra: soft shadows with contact darkening
-//   reflections        high: none                     ultra: faded mirror image on the ground
-//   texture_filtering  high: baseline                 ultra: +1 on about 1% of pixels (invisible)
-//
-// Only integer hashing and basic arithmetic are used, with no trigonometry, so the pixels are
-// identical on every machine.
-
 export const WIDTH = 960;
 export const HEIGHT = 540;
 const HORIZON = 290;
 
-/** The settings of the demo pack, in the order they appear in the manifest. */
 export const SETTINGS = ["shadows", "reflections", "texture_filtering"];
 export const SCENES = ["alley", "plaza"];
 export const LEVELS = ["high", "ultra"];
@@ -58,7 +44,6 @@ function mix(a, b, t) {
   return a + (b - a) * t;
 }
 
-/** The colour of a building's wall at a pixel, or null when the pixel is outside the building. */
 function buildingPixel(building, x, y) {
   const top = building.base - building.h;
   if (x < building.x0 || x >= building.x1 || y < top || y >= building.base) {
@@ -77,7 +62,6 @@ function buildingPixel(building, x, y) {
   return building.color.map((channel) => channel * shade * edge);
 }
 
-/** A shadow on the ground, as a convex quad with inward-pointing edge normals. */
 function shadowQuad(building) {
   const length = building.h * 0.45;
   const depth = building.h * 0.1;
@@ -105,7 +89,6 @@ function shadowQuad(building) {
   return { edges, building };
 }
 
-/** Distance inside the quad: positive inside, negative outside. */
 function insideDistance(quad, x, y) {
   let distance = Number.POSITIVE_INFINITY;
   for (const edge of quad.edges) {
@@ -126,19 +109,11 @@ function getPixel(rgb, x, y) {
   return [rgb[i], rgb[i + 1], rgb[i + 2]];
 }
 
-/**
- * Renders one scene with one level per setting.
- *
- * @param {"alley" | "plaza"} scene
- * @param {{ shadows: string, reflections: string, texture_filtering: string }} levels
- * @returns {Uint8Array} `WIDTH * HEIGHT * 3` bytes of RGB
- */
 export function renderScene(scene, levels) {
   const buildings = [...BUILDINGS[scene]].sort((a, b) => a.base - b.base);
   const quads = buildings.map(shadowQuad);
   const rgb = new Uint8Array(WIDTH * HEIGHT * 3);
 
-  // Sky and ground.
   for (let y = 0; y < HEIGHT; y += 1) {
     for (let x = 0; x < WIDTH; x += 1) {
       if (y < HORIZON) {
@@ -153,7 +128,6 @@ export function renderScene(scene, levels) {
     }
   }
 
-  // Shadows on the ground.
   const soft = levels.shadows === "ultra";
   for (let y = HORIZON; y < HEIGHT; y += 1) {
     for (let x = 0; x < WIDTH; x += 1) {
@@ -181,7 +155,6 @@ export function renderScene(scene, levels) {
     }
   }
 
-  // Reflections of the buildings on the ground.
   if (levels.reflections === "ultra") {
     for (const building of buildings) {
       const reach = Math.floor(building.h * 0.5);
@@ -203,7 +176,6 @@ export function renderScene(scene, levels) {
     }
   }
 
-  // Buildings, far to near.
   for (const building of buildings) {
     for (let y = building.base - building.h; y < building.base; y += 1) {
       for (let x = building.x0; x < building.x1; x += 1) {
@@ -213,7 +185,6 @@ export function renderScene(scene, levels) {
     }
   }
 
-  // A difference that nobody can see: one level on about one pixel in a hundred.
   if (levels.texture_filtering === "ultra") {
     for (let y = 0; y < HEIGHT; y += 1) {
       for (let x = 0; x < WIDTH; x += 1) {
@@ -230,7 +201,6 @@ export function renderScene(scene, levels) {
   return rgb;
 }
 
-/** Levels of every setting at the baseline, with one setting changed. */
 export function levelsFor(setting, level) {
   const levels = { shadows: "high", reflections: "high", texture_filtering: "high" };
   levels[setting] = level;
